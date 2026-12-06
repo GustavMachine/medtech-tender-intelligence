@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "observations",
+  "position": {
+    "x": 22,
+    "y": 20,
+    "z": 20,
+    "height": 660,
+    "width": 1234,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "Purchase.Fecha",
+              "nativeQueryRef": "Fecha"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase"
+                    }
+                  },
+                  "Property": "Objeto"
+                }
+              },
+              "queryRef": "Purchase.Objeto",
+              "nativeQueryRef": "Objeto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase"
+                    }
+                  },
+                  "Property": "Institución"
+                }
+              },
+              "queryRef": "Purchase.Institución",
+              "nativeQueryRef": "Institución"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase"
+                    }
+                  },
+                  "Property": "Proveedor"
+                }
+              },
+              "queryRef": "Purchase.Proveedor",
+              "nativeQueryRef": "Proveedor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase"
+                    }
+                  },
+                  "Property": "Base"
+                }
+              },
+              "queryRef": "Purchase.Base",
+              "nativeQueryRef": "Base"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase"
+                    }
+                  },
+                  "Property": "Moneda"
+                }
+              },
+              "queryRef": "Purchase.Moneda",
+              "nativeQueryRef": "Moneda"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase"
+                    }
+                  },
+                  "Property": "Importe"
+                }
+              },
+              "queryRef": "Purchase.Importe",
+              "nativeQueryRef": "Importe"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase"
+                    }
+                  },
+                  "Property": "URL"
+                }
+              },
+              "queryRef": "Purchase.URL",
+              "nativeQueryRef": "URL"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observaciones por registro y base monetaria'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

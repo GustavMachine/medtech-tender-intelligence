@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cost",
+  "position": {
+    "x": 22,
+    "y": 20,
+    "z": 20,
+    "height": 300,
+    "width": 1234,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Equipment"
+                    }
+                  },
+                  "Property": "Equipo"
+                }
+              },
+              "queryRef": "Equipment.Equipo",
+              "nativeQueryRef": "Equipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economics"
+                    }
+                  },
+                  "Property": "Elegibilidad"
+                }
+              },
+              "queryRef": "Economics.Elegibilidad",
+              "nativeQueryRef": "Elegibilidad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economics"
+                    }
+                  },
+                  "Property": "Base"
+                }
+              },
+              "queryRef": "Economics.Base",
+              "nativeQueryRef": "Base"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economics"
+                    }
+                  },
+                  "Property": "TCO verificado PEN"
+                }
+              },
+              "queryRef": "Economics.TCO verificado PEN",
+              "nativeQueryRef": "TCO verificado PEN"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Economics"
+                    }
+                  },
+                  "Property": "Alternativas elegibles"
+                }
+              },
+              "queryRef": "Economics.Alternativas elegibles",
+              "nativeQueryRef": "Alternativas elegibles"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PMESUT · configuración pendiente'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

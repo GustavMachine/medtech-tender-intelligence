@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cribado técnico trazable de ecógrafos y exploración de compras públicas peruanas.">
+<title>MedTech Tender Intelligence</title>
+<link rel="stylesheet" href="style.css">
+<script src="data/portfolio.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="shell mast-inner">
+<a href="#inicio" class="brand"><span aria-hidden="true" class="mark">+</span> MedTech Tender Intelligence</a>
+<nav aria-label="Navegación principal"><a href="#matriz">Cumplimiento</a><a href="#costos">Costos</a><a href="#compras">Compras</a><a href="#reportes">Reportes</a></nav>
+</div></header>
+<main id="inicio">
+<section class="hero"><div class="shell hero-grid">
+<div><p class="eyebrow">Perú <span> / </span> Inteligencia de adquisiciones</p>
+<h1>Evaluación técnica<br>de ecógrafos</h1>
+<p class="lead">Compare catálogos con requisitos de adquisición y consulte la evidencia que respalda cada resultado.</p>
+<a class="button primary" href="#matriz">Explorar cumplimiento <span aria-hidden="true">↘</span></a></div>
+<aside class="case-card" aria-label="Caso principal"><p class="eyebrow">LPI 005-2025-PMESUT · Lote 5</p><h2>Doppler color 4D</h2>
+<div class="amount">S/ 560 000</div><p>Adjudicación documentada del lote con accesorios y servicios</p>
+<a href="https://www.ue118.gob.pe/proveedores/lpi-n%C2%B0-005-2025-pmesut">Consultar expediente ↗</a></aside>
+</div></section>
+<div class="shell main">
+<section id="matriz" class="section">
+<div class="section-head"><div><p class="eyebrow">Evidencia documental</p><h2>Matriz de cumplimiento</h2></div><button type="button" id="csv">Descargar selección CSV</button></div>
+<div class="filters">
+<label>Caso técnico<select id="case"></select></label>
+<label>Equipo<select id="model"></select></label>
+<label>Estado<select id="status"></select></label>
+<label>Buscar criterio<input id="search" type="search" placeholder="Ej. A02 o monitor"></label>
+</div>
+<div id="summary" class="summary" aria-label="Resultados por equipo"></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Matriz de cumplimiento"><table><thead><tr><th>Requisito</th><th>Equipo</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<div class="pagination"><p class="foot" id="count" role="status"></p>
+<div><button type="button" id="prev" aria-label="Página anterior">Anterior</button>
+<button type="button" id="next" aria-label="Página siguiente">Siguiente</button></div></div>
+</section>
+<section id="equipos" class="section">
+<div class="section-head"><div><p class="eyebrow">Catálogos</p><h2>Comparador de equipos</h2></div></div><div class="summary" id="products"></div>
+</section>
+<section id="costos" class="section">
+<div class="section-head"><div><p class="eyebrow">Valor presente en soles</p><h2>Costo total de propiedad</h2></div></div>
+<p class="muted">Ingrese montos para dos escenarios del mismo alcance. Un cero explícito significa que el rubro no genera costo. El importe adjudicado del caso solo se muestra como referencia histórica.</p>
+<form id="costForm">
+<div class="filters"><label>Horizonte en años<input id="years" type="number" min="1" max="40" step="1" value="5" required></label><label>Tasa de descuento (%)<input id="rate" type="number" min="0" max="100" step="0.01" value="8" required></label><label>Presupuesto (PEN)<input id="budget" type="number" min="0" step="0.01" placeholder="Ingrese un monto"></label></div>
+<div class="table-wrap"><table><thead><tr><th>Rubro</th><th>Escenario A</th><th>Escenario B</th></tr></thead><tbody id="inputs"></tbody></table></div>
+<div id="results" class="summary" aria-live="polite"></div>
+</form>
+<details class="sensitivity"><summary>Sensibilidad de ponderaciones</summary><p class="muted">La puntuación combina costo comparable y criterios deseables documentados. La elegibilidad obligatoria se resuelve antes de puntuar.</p>
+<div id="sensitivity"></div></details>
+</section>
+<section id="compras" class="section">
+<div class="section-head"><div><p class="eyebrow">Fuentes públicas seleccionadas</p><h2>Explorador de adquisiciones</h2></div><label>Categoría<select id="category"></select></label></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Compras públicas"><table><thead><tr><th>Fecha / comprador</th><th>Objeto / proveedor</th><th>Importe y alcance</th><th>Fuente</th></tr></thead><tbody id="purchases"></tbody></table></div>
+<p class="foot" id="market-note"></p>
+</section>
+<section id="reportes" class="section">
+<div class="section-head"><div><p class="eyebrow">Portafolio técnico</p><h2>Reportes y metodología</h2></div><button type="button" id="print">Imprimir vista / PDF</button></div>
+<div class="downloads"><a href="deliverables/propuesta.docx">Propuesta editable <strong>Word ↗</strong></a><a href="deliverables/evaluacion.xlsx">Modelo técnico-económico <strong>Excel ↗</strong></a><a href="deliverables/resumen.pptx">Presentación ejecutiva <strong>PowerPoint ↗</strong></a><a href="deliverables/propuesta.pdf">Propuesta demostrativa <strong>PDF ↗</strong></a></div>
+<p class="foot">Proyecto independiente de portafolio. Evaluación preliminar de documentación pública para un caso histórico. La validación de una oferta requiere el expediente completo y su configuración exacta.</p>
+</section>
+</div>
+</main>
+<footer><div class="shell"><span>MedTech Tender Intelligence</span> <a href="https://github.com/GustavMachine/medtech-tender-intelligence">Código y fuentes ↗</a></div></footer>
+</body></html>

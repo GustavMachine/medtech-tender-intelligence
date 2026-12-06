@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "matrix",
+  "position": {
+    "x": 22,
+    "y": 260,
+    "z": 260,
+    "height": 430,
+    "width": 1234,
+    "tabOrder": 260
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Caso"
+                }
+              },
+              "queryRef": "Study.Caso",
+              "nativeQueryRef": "Caso"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Equipment"
+                    }
+                  },
+                  "Property": "Equipo"
+                }
+              },
+              "queryRef": "Equipment.Equipo",
+              "nativeQueryRef": "Equipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Requirement"
+                    }
+                  },
+                  "Property": "Código"
+                }
+              },
+              "queryRef": "Requirement.Código",
+              "nativeQueryRef": "Código"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Requirement"
+                    }
+                  },
+                  "Property": "Criterio"
+                }
+              },
+              "queryRef": "Requirement.Criterio",
+              "nativeQueryRef": "Criterio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Requirement"
+                    }
+                  },
+                  "Property": "URL"
+                }
+              },
+              "queryRef": "Requirement.URL",
+              "nativeQueryRef": "URL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assessment"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Assessment.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assessment"
+                    }
+                  },
+                  "Property": "Motivo"
+                }
+              },
+              "queryRef": "Assessment.Motivo",
+              "nativeQueryRef": "Motivo"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matriz documental'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

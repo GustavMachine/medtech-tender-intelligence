@@ -1,0 +1,512 @@
+{
+  "name": "MedTech",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-PE",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Study",
+        "columns": [
+          {
+            "name": "ID",
+            "sourceColumn": "ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Caso",
+            "sourceColumn": "Caso",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Study",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"SUQsQ2Fzbw0KcG1lc3V0LFBNRVNVVCDCtyBMb3RlIDUNCmlldHNpLElFVFNJIMK3IEVCLTA3NA0K\", BinaryEncoding.Base64),",
+                "    CSV = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"ID\", type text}, {\"Caso\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Equipment",
+        "columns": [
+          {
+            "name": "ID",
+            "sourceColumn": "ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Equipo",
+            "sourceColumn": "Equipo",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fabricante",
+            "sourceColumn": "Fabricante",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Equipment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"SUQsRXF1aXBvLEZhYnJpY2FudGUNCnY3LFNhbXN1bmcgVjcsU2Ftc3VuZyBNZWRpc29uDQpkYzcwLE1pbmRyYXkgREMtNzAgWC1JbnNpZ2h0LE1pbmRyYXkNCg==\", BinaryEncoding.Base64),",
+                "    CSV = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"ID\", type text}, {\"Equipo\", type text}, {\"Fabricante\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Requirement",
+        "columns": [
+          {
+            "name": "ID",
+            "sourceColumn": "ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StudyID",
+            "sourceColumn": "StudyID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Criterio",
+            "sourceColumn": "Criterio",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Código",
+            "sourceColumn": "Código",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "URL",
+            "sourceColumn": "URL",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "dataCategory": "WebUrl"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Requirement",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"SUQsU3R1ZHlJRCxDcml0ZXJpbyxDw7NkaWdvLFVSTA0KcG1lc3V0OkEwMSxwbWVzdXQsVW5pZGFkIG3Ds3ZpbCAzRC80RCB5IGNvbmp1bnRvIGRlIGFwbGljYWNpb25lcyBzb2xpY2l0YWRhcyxBMDEsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDJhLHBtZXN1dCxEaWFnb25hbCBkZWwgbW9uaXRvciBwcmluY2lwYWwsQTAyYSxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwMmIscG1lc3V0LERpYWdvbmFsIGRlIGxhIHNlZ3VuZGEgcGFudGFsbGEsQTAyYixodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwMmMscG1lc3V0LFByb2Z1bmRpZGFkIGRlIGV4cGxvcmFjacOzbixBMDJjLGh0dHBzOi8vd3d3LnVlMTE4LmdvYi5wZS9fZmlsZXMvdWdkLzk0MTcwNV84YTI0M2ZmZWIxZjk0ODZjODIzMzkzNzU5OWY1OGJjZS5wZGYjcGFnZT0xDQpwbWVzdXQ6QTAyZCxwbWVzdXQsTW9uaXRvciBwcmluY2lwYWwgYSBjb2xvciBjb24gdGVjbm9sb2fDrWEgTEVELEEwMmQsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDJlLHBtZXN1dCxUZWNsYWRvIGFsZmFudW3DqXJpY28gZGVudHJvIGRlbCBwYW5lbCB0w6FjdGlsLEEwMmUsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDJmLHBtZXN1dCxDb250cm9sZXMgZGVzbGl6YW50ZXMgVEdDLEEwMmYsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDNhLHBtZXN1dCxSYW5nbyBkaW7DoW1pY28sQTAzYSxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwM2IscG1lc3V0LENhbmFsZXMgZGUgcHJvY2VzYW1pZW50byxBMDNiLGh0dHBzOi8vd3d3LnVlMTE4LmdvYi5wZS9fZmlsZXMvdWdkLzk0MTcwNV84YTI0M2ZmZWIxZjk0ODZjODIzMzkzNzU5OWY1OGJjZS5wZGYjcGFnZT0xDQpwbWVzdXQ6QTAzYyxwbWVzdXQsRm9ybWF0b3MgZGUgZXhwb3J0YWNpw7NuIHkgY29uanVudG8gZGUgbW9kb3MgZGUgZXhwbG9yYWNpw7NuLEEwM2MsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDQscG1lc3V0LCJQcm90b2NvbG9zIHkgRElDT00gMy4wIGNvbiBTdG9yYWdlLCBQcmludCwgV29ya2xpc3QgeSBRdWVyeS9SZXRyaWV2ZSBhY3RpdmFkb3MiLEEwNCxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwNSxwbWVzdXQsUGFxdWV0ZSBjb21wbGV0byBkZSBtZWRpY2lvbmVzIHkgaGVycmFtaWVudGFzLEEwNSxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwNmEscG1lc3V0LFJhbmdvIGRlIGZyZWN1ZW5jaWEgZGVsIHRyYW5zZHVjdG9yIGNvbnZleG8sQTA2YSxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwNmIscG1lc3V0LMOBbmd1bG8gZGUgYXBlcnR1cmEgZGVsIHRyYW5zZHVjdG9yIGNvbnZleG8sQTA2YixodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwNmMscG1lc3V0LFJhbmdvIGRlbCB0cmFuc2R1Y3RvciBjb252ZXhvIHZvbHVtw6l0cmljbyxBMDZjLGh0dHBzOi8vd3d3LnVlMTE4LmdvYi5wZS9fZmlsZXMvdWdkLzk0MTcwNV84YTI0M2ZmZWIxZjk0ODZjODIzMzkzNzU5OWY1OGJjZS5wZGYjcGFnZT0xDQpwbWVzdXQ6QTA2ZCxwbWVzdXQsw4FuZ3VsbyBkZSBhcGVydHVyYSBkZWwgdHJhbnNkdWN0b3Igdm9sdW3DqXRyaWNvLEEwNmQsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDdhLHBtZXN1dCxSYW5nbyBkZWwgdHJhbnNkdWN0b3IgZW5kb2Nhdml0YXJpbyxBMDdhLGh0dHBzOi8vd3d3LnVlMTE4LmdvYi5wZS9fZmlsZXMvdWdkLzk0MTcwNV84YTI0M2ZmZWIxZjk0ODZjODIzMzkzNzU5OWY1OGJjZS5wZGYjcGFnZT0xDQpwbWVzdXQ6QTA3YixwbWVzdXQsRWxlbWVudG9zIGRlbCB0cmFuc2R1Y3RvciBlbmRvY2F2aXRhcmlvLEEwN2IsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDdjLHBtZXN1dCzDgW5ndWxvIGRlIGFwZXJ0dXJhIGRlbCB0cmFuc2R1Y3RvciBlbmRvY2F2aXRhcmlvLEEwN2MsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDdkLHBtZXN1dCxSYW5nbyBkZWwgdHJhbnNkdWN0b3IgbGluZWFsLEEwN2QsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMDdlLHBtZXN1dCxMb25naXR1ZCBkZWwgYXJyZWdsbyBsaW5lYWwsQTA3ZSxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwOCxwbWVzdXQsIkltcHJlc29yYXMsIGJhbmRlamEsIGVzdGFudGVyw61hIHkgdW5pZGFkIMOzcHRpY2EiLEEwOCxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9MQ0KcG1lc3V0OkEwOSxwbWVzdXQsRXN0YWNpw7NuIGRlIHZpc3VhbGl6YWNpw7NuIGNvbiBjYWxpYnJhY2nDs24geSBQQyxBMDksaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTENCnBtZXN1dDpBMTAscG1lc3V0LCJTaXN0ZW1hIG11bHRpbWVkaWEsIHByb3llY3RvciBsw6FzZXIgeSB0cmFuc21pc2nDs24gYXVkaW92aXN1YWwiLEExMCxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9Mg0KcG1lc3V0OkExMSxwbWVzdXQsIkRvcyB0ZWxldmlzb3JlcyBkZSA2MCBwdWxnYWRhcyBjb24gYXVkaW8sIHNvcG9ydGVzIHkgY29tdW5pY2FjacOzbiBpbmFsw6FtYnJpY2EiLEExMSxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9Mg0KcG1lc3V0OkExMixwbWVzdXQsVVBTIGNvbiB0cmFuc2Zvcm1hZG9yIHkgY2FwYWNpZGFkIGRpbWVuc2lvbmFkYSBhIGxhIGNhcmdhLEExMixodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9Mg0KcG1lc3V0OkExMyxwbWVzdXQsIkdlbCwgcGFwZWwgdMOpcm1pY28sIGRpc2NvcyBlIGluc3Vtb3MgZGUgaW1wcmVzacOzbiIsQTEzLGh0dHBzOi8vd3d3LnVlMTE4LmdvYi5wZS9fZmlsZXMvdWdkLzk0MTcwNV84YTI0M2ZmZWIxZjk0ODZjODIzMzkzNzU5OWY1OGJjZS5wZGYjcGFnZT0yDQpwbWVzdXQ6QTE0LHBtZXN1dCwiVmlkZW9jb25mZXJlbmNpYSwgbWljcsOzZm9ubyB5IGdyYWJhY2nDs24gNEsiLEExNCxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9Mg0KcG1lc3V0OkIwMSxwbWVzdXQsR2FyYW50w61hLEIwMSxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9Mg0KcG1lc3V0OkIwMixwbWVzdXQsUGxhem8gZGUgZW50cmVnYSBlbiBkw61hcyBjYWxlbmRhcmlvLEIwMixodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9Mg0KcG1lc3V0OkIwMyxwbWVzdXQsQcOxbyBkZSBmYWJyaWNhY2nDs24sQjAzLGh0dHBzOi8vd3d3LnVlMTE4LmdvYi5wZS9fZmlsZXMvdWdkLzk0MTcwNV84YTI0M2ZmZWIxZjk0ODZjODIzMzkzNzU5OWY1OGJjZS5wZGYjcGFnZT0yDQpwbWVzdXQ6QjA0LHBtZXN1dCwiQ2FwYWNpdGFjacOzbiBwYXJhIGFsIG1lbm9zIGRvcyBwZXJzb25hcywgY29uIGNvbnN0YW5jaWEiLEIwNCxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9Mg0KcG1lc3V0OkIwNSxwbWVzdXQsSW5zdGFsYWNpw7NuLEIwNSxodHRwczovL3d3dy51ZTExOC5nb2IucGUvX2ZpbGVzL3VnZC85NDE3MDVfOGEyNDNmZmViMWY5NDg2YzgyMzM5Mzc1OTlmNThiY2UucGRmI3BhZ2U9Mg0KcG1lc3V0OkIwNixwbWVzdXQsIkx1Z2FyLCBhdXRvcml6YWNpw7NuLCB2aWdlbmNpYSB0ZWNub2zDs2dpY2EsIGVudHJlZ2FibGVzIHkgb3JpZ2VuIGVsZWdpYmxlIixCMDYsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1XzhhMjQzZmZlYjFmOTQ4NmM4MjMzOTM3NTk5ZjU4YmNlLnBkZiNwYWdlPTINCmlldHNpOkEwMmEsaWV0c2ksRGlhZ29uYWwgZGVsIG1vbml0b3IgcHJpbmNpcGFsLEEwMmEsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0xDQppZXRzaTpBMDJiLGlldHNpLFJlc29sdWNpw7NuIGRlIG1vbml0b3IgYWwgbWVub3MgMTkyMCDDlyAxMDgwLEEwMmIsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0xDQppZXRzaTpBMDMsaWV0c2ksRGlhZ29uYWwgZGUgcGFudGFsbGEgdMOhY3RpbCxBMDMsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0xDQppZXRzaTpBMDgsaWV0c2ksUHVlcnRvcyBhY3Rpdm9zIHBhcmEgdHJhbnNkdWN0b3JlcyxBMDgsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0xDQppZXRzaTpBMTIsaWV0c2ksIkRJQ09NIGNvbiBQcmludCwgU3RvcmFnZSwgV29ya2xpc3QgeSBNUFBTIixBMTIsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0xDQppZXRzaTpBMTQsaWV0c2ksQWxtYWNlbmFtaWVudG8gaW50ZXJubyxBMTQsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0xDQppZXRzaTpBMTUsaWV0c2ksRXhwb3J0YWNpw7NuIGEgYWxtYWNlbmFtaWVudG8gVVNCLEExNSxodHRwczovL2lldHNpLmVzc2FsdWQuZ29iLnBlL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDI1LzA5L0VCLTA3NC0xLnBkZiNwYWdlPTENCmlldHNpOkIwMSxpZXRzaSxSYW5nbyBkZWwgdHJhbnNkdWN0b3Igc2VjdG9yaWFsIGRlIGFycmVnbG8gZGUgZmFzZSxCMDEsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0yDQppZXRzaTpCMDIsaWV0c2ksUmFuZ28gZGVsIHRyYW5zZHVjdG9yIG1pY3JvY29udmV4byxCMDIsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0yDQppZXRzaTpCMDMsaWV0c2ksUmFuZ28gZGVsIHRyYW5zZHVjdG9yIGxpbmVhbCxCMDMsaHR0cHM6Ly9pZXRzaS5lc3NhbHVkLmdvYi5wZS93cC1jb250ZW50L3VwbG9hZHMvMjAyNS8wOS9FQi0wNzQtMS5wZGYjcGFnZT0yDQppZXRzaTpCMDNiLGlldHNpLExvbmdpdHVkIGRlbCBhcnJlZ2xvIGxpbmVhbCxCMDNiLGh0dHBzOi8vaWV0c2kuZXNzYWx1ZC5nb2IucGUvd3AtY29udGVudC91cGxvYWRzLzIwMjUvMDkvRUItMDc0LTEucGRmI3BhZ2U9Mg0KaWV0c2k6RTAxLGlldHNpLEludGVycnVwdG9yIGRlIHBlZGFsLEUwMSxodHRwczovL2lldHNpLmVzc2FsdWQuZ29iLnBlL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDI1LzA5L0VCLTA3NC0xLnBkZiNwYWdlPTINCmlldHNpOkUwMixpZXRzaSxTb2Z0d2FyZSBkZSByZXBvcnRlIHB1bG1vbmFyLEUwMixodHRwczovL2lldHNpLmVzc2FsdWQuZ29iLnBlL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDI1LzA5L0VCLTA3NC0xLnBkZiNwYWdlPTINCg==\", BinaryEncoding.Base64),",
+                "    CSV = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"ID\", type text}, {\"StudyID\", type text}, {\"Criterio\", type text}, {\"Código\", type text}, {\"URL\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Assessment",
+        "columns": [
+          {
+            "name": "RequirementID",
+            "sourceColumn": "RequirementID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EquipmentID",
+            "sourceColumn": "EquipmentID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Obligatorio",
+            "sourceColumn": "Obligatorio",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "sourceColumn": "Status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Motivo",
+            "sourceColumn": "Motivo",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Evidencia",
+            "sourceColumn": "Evidencia",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Assessment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"UmVxdWlyZW1lbnRJRCxFcXVpcG1lbnRJRCxPYmxpZ2F0b3JpbyxTdGF0dXMsTW90aXZvLEV2aWRlbmNpYQ0KcG1lc3V0OkEwMSx2NyxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwMmEsdjcsU8OtLEN1bXBsZSxFbCB2YWxvciBkb2N1bWVudGFkbyBzYXRpc2ZhY2UgZWwgY3JpdGVyaW8gZXZhbHVhZG8uLGh0dHBzOi8vc2Ftc3VuZ2hlYWx0aGNhcmUuY29tL3VwbG9hZC9mYTZmYWExNC1hODFhLTQyZmEtYTY3MS0zZDVjNWU3N2UyZjMucGRmI3BhZ2U9OSB8IGh0dHBzOi8vc2Ftc3VuZ2hlYWx0aGNhcmUuY29tL3VwbG9hZC9mYTZmYWExNC1hODFhLTQyZmEtYTY3MS0zZDVjNWU3N2UyZjMucGRmI3BhZ2U9OQ0KcG1lc3V0OkEwMmIsdjcsU8OtLEN1bXBsZSxFbCB2YWxvciBkb2N1bWVudGFkbyBzYXRpc2ZhY2UgZWwgY3JpdGVyaW8gZXZhbHVhZG8uLGh0dHBzOi8vc2Ftc3VuZ2hlYWx0aGNhcmUuY29tL3VwbG9hZC9mYTZmYWExNC1hODFhLTQyZmEtYTY3MS0zZDVjNWU3N2UyZjMucGRmI3BhZ2U9OQ0KcG1lc3V0OkEwMmMsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDJkLHY3LFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QTAyZSx2NyxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwMmYsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDNhLHY3LFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QTAzYix2NyxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwM2MsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDQsdjcsU8OtLFJlcXVpZXJlIHJldmlzacOzbiB0w6ljbmljYSwiVmVyaWZpY2FyIGNvbmZpZ3VyYWNpw7NuLCBlcXVpdmFsZW5jaWEgZGUgbcOpdHJpY2FzIG8gY3JpdGVyaW8gY29tcHVlc3RvLiIsaHR0cHM6Ly9zYW1zdW5naGVhbHRoY2FyZS5jb20vdXBsb2FkL2ZhNmZhYTE0LWE4MWEtNDJmYS1hNjcxLTNkNWM1ZTc3ZTJmMy5wZGYjcGFnZT04DQpwbWVzdXQ6QTA1LHY3LFPDrSxSZXF1aWVyZSByZXZpc2nDs24gdMOpY25pY2EsIlZlcmlmaWNhciBjb25maWd1cmFjacOzbiwgZXF1aXZhbGVuY2lhIGRlIG3DqXRyaWNhcyBvIGNyaXRlcmlvIGNvbXB1ZXN0by4iLGh0dHBzOi8vc2Ftc3VuZ2hlYWx0aGNhcmUuY29tL3VwbG9hZC9mYTZmYWExNC1hODFhLTQyZmEtYTY3MS0zZDVjNWU3N2UyZjMucGRmI3BhZ2U9NQ0KcG1lc3V0OkEwNmEsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDZiLHY3LFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QTA2Yyx2NyxTw60sUmVxdWllcmUgcmV2aXNpw7NuIHTDqWNuaWNhLCJWZXJpZmljYXIgY29uZmlndXJhY2nDs24sIGVxdWl2YWxlbmNpYSBkZSBtw6l0cmljYXMgbyBjcml0ZXJpbyBjb21wdWVzdG8uIixodHRwczovL3NhbXN1bmdoZWFsdGhjYXJlLmNvbS91cGxvYWQvZmE2ZmFhMTQtYTgxYS00MmZhLWE2NzEtM2Q1YzVlNzdlMmYzLnBkZiNwYWdlPTExDQpwbWVzdXQ6QTA2ZCx2NyxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwN2EsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDdiLHY3LFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QTA3Yyx2NyxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwN2QsdjcsU8OtLFJlcXVpZXJlIHJldmlzacOzbiB0w6ljbmljYSwiVmVyaWZpY2FyIGNvbmZpZ3VyYWNpw7NuLCBlcXVpdmFsZW5jaWEgZGUgbcOpdHJpY2FzIG8gY3JpdGVyaW8gY29tcHVlc3RvLiIsaHR0cHM6Ly9zYW1zdW5naGVhbHRoY2FyZS5jb20vdXBsb2FkL2ZhNmZhYTE0LWE4MWEtNDJmYS1hNjcxLTNkNWM1ZTc3ZTJmMy5wZGYjcGFnZT0xMA0KcG1lc3V0OkEwN2UsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDgsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDksdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMTAsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMTEsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMTIsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMTMsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMTQsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpCMDEsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpCMDIsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpCMDMsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpCMDQsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpCMDUsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpCMDYsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDEsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwMmEsZGM3MCxTw60sQ3VtcGxlLEVsIHZhbG9yIGRvY3VtZW50YWRvIHNhdGlzZmFjZSBlbCBjcml0ZXJpbyBldmFsdWFkby4saHR0cHM6Ly93d3cubWluZHJheS5jb20vY29udGVudC9kYW0veHBhY2UvZW5fdXMvcHJvZHVjdHMtc29sdXRpb25zL3Byb2R1Y3RzL3VsdHJhc291bmQvcHJpdmF0ZS1vZmZpY2UtdWx0cmFzb3VuZC1tYWNoaW5lcy9EQy03MC1YLUluc2lnaHQtQnJvY2h1cmUucGRmI3BhZ2U9Mw0KcG1lc3V0OkEwMmIsZGM3MCxTw60sQ3VtcGxlLEVsIHZhbG9yIGRvY3VtZW50YWRvIHNhdGlzZmFjZSBlbCBjcml0ZXJpbyBldmFsdWFkby4saHR0cHM6Ly93d3cubWluZHJheS5jb20vY29udGVudC9kYW0veHBhY2UvZW5fdXMvcHJvZHVjdHMtc29sdXRpb25zL3Byb2R1Y3RzL3VsdHJhc291bmQvcHJpdmF0ZS1vZmZpY2UtdWx0cmFzb3VuZC1tYWNoaW5lcy9EQy03MC1YLUluc2lnaHQtQnJvY2h1cmUucGRmI3BhZ2U9Mw0KcG1lc3V0OkEwMmMsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwMmQsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwMmUsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwMmYsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwM2EsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwM2IsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwM2MsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwNCxkYzcwLFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QTA1LGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDZhLGRjNzAsU8OtLFJlcXVpZXJlIHJldmlzacOzbiB0w6ljbmljYSwiVmVyaWZpY2FyIGNvbmZpZ3VyYWNpw7NuLCBlcXVpdmFsZW5jaWEgZGUgbcOpdHJpY2FzIG8gY3JpdGVyaW8gY29tcHVlc3RvLiIsaHR0cHM6Ly93d3cubWluZHJheS5jb20vY29udGVudC9kYW0veHBhY2UvZW5fdXMvcHJvZHVjdHMtc29sdXRpb25zL3Byb2R1Y3RzL3VsdHJhc291bmQtbWFjaGluZXMvZGMtNzAvcGRmL01pbmRyYXktREMtNzAtWEluc2lnaHQtVHJhbnNkdWNlci1TaGVldC1DUjQ2NjQ3LnBkZiNwYWdlPTENCnBtZXN1dDpBMDZiLGRjNzAsU8OtLFJlcXVpZXJlIHJldmlzacOzbiB0w6ljbmljYSwiVmVyaWZpY2FyIGNvbmZpZ3VyYWNpw7NuLCBlcXVpdmFsZW5jaWEgZGUgbcOpdHJpY2FzIG8gY3JpdGVyaW8gY29tcHVlc3RvLiIsaHR0cHM6Ly93d3cubWluZHJheS5jb20vY29udGVudC9kYW0veHBhY2UvZW5fdXMvcHJvZHVjdHMtc29sdXRpb25zL3Byb2R1Y3RzL3VsdHJhc291bmQtbWFjaGluZXMvZGMtNzAvcGRmL01pbmRyYXktREMtNzAtWEluc2lnaHQtVHJhbnNkdWNlci1TaGVldC1DUjQ2NjQ3LnBkZiNwYWdlPTENCnBtZXN1dDpBMDZjLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDZkLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDdhLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDdiLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDdjLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDdkLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDdlLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMDgsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkEwOSxkYzcwLFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QTEwLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMTEsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkExMixkYzcwLFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QTEzLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpBMTQsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkIwMSxkYzcwLFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QjAyLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpCMDMsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KcG1lc3V0OkIwNCxkYzcwLFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQpwbWVzdXQ6QjA1LGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCnBtZXN1dDpCMDYsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KaWV0c2k6QTAyYSx2NyxTw60sQ3VtcGxlLEVsIHZhbG9yIGRvY3VtZW50YWRvIHNhdGlzZmFjZSBlbCBjcml0ZXJpbyBldmFsdWFkby4saHR0cHM6Ly9zYW1zdW5naGVhbHRoY2FyZS5jb20vdXBsb2FkL2ZhNmZhYTE0LWE4MWEtNDJmYS1hNjcxLTNkNWM1ZTc3ZTJmMy5wZGYjcGFnZT05IHwgaHR0cHM6Ly9zYW1zdW5naGVhbHRoY2FyZS5jb20vdXBsb2FkL2ZhNmZhYTE0LWE4MWEtNDJmYS1hNjcxLTNkNWM1ZTc3ZTJmMy5wZGYjcGFnZT05DQppZXRzaTpBMDJiLHY3LFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQppZXRzaTpBMDMsdjcsU8OtLEN1bXBsZSxFbCB2YWxvciBkb2N1bWVudGFkbyBzYXRpc2ZhY2UgZWwgY3JpdGVyaW8gZXZhbHVhZG8uLGh0dHBzOi8vc2Ftc3VuZ2hlYWx0aGNhcmUuY29tL3VwbG9hZC9mYTZmYWExNC1hODFhLTQyZmEtYTY3MS0zZDVjNWU3N2UyZjMucGRmI3BhZ2U9OQ0KaWV0c2k6QTA4LHY3LFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQppZXRzaTpBMTIsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCmlldHNpOkExNCx2NyxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KaWV0c2k6QTE1LHY3LFPDrSxDdW1wbGUsRWwgdmFsb3IgZG9jdW1lbnRhZG8gc2F0aXNmYWNlIGVsIGNyaXRlcmlvIGV2YWx1YWRvLixodHRwczovL3NhbXN1bmdoZWFsdGhjYXJlLmNvbS91cGxvYWQvZmE2ZmFhMTQtYTgxYS00MmZhLWE2NzEtM2Q1YzVlNzdlMmYzLnBkZiNwYWdlPTkNCmlldHNpOkIwMSx2NyxTw60sUmVxdWllcmUgcmV2aXNpw7NuIHTDqWNuaWNhLCJWZXJpZmljYXIgY29uZmlndXJhY2nDs24sIGVxdWl2YWxlbmNpYSBkZSBtw6l0cmljYXMgbyBjcml0ZXJpbyBjb21wdWVzdG8uIixodHRwczovL3NhbXN1bmdoZWFsdGhjYXJlLmNvbS91cGxvYWQvZmE2ZmFhMTQtYTgxYS00MmZhLWE2NzEtM2Q1YzVlNzdlMmYzLnBkZiNwYWdlPTEwDQppZXRzaTpCMDIsdjcsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCmlldHNpOkIwMyx2NyxTw60sUmVxdWllcmUgcmV2aXNpw7NuIHTDqWNuaWNhLCJWZXJpZmljYXIgY29uZmlndXJhY2nDs24sIGVxdWl2YWxlbmNpYSBkZSBtw6l0cmljYXMgbyBjcml0ZXJpbyBjb21wdWVzdG8uIixodHRwczovL3NhbXN1bmdoZWFsdGhjYXJlLmNvbS91cGxvYWQvZmE2ZmFhMTQtYTgxYS00MmZhLWE2NzEtM2Q1YzVlNzdlMmYzLnBkZiNwYWdlPTEwDQppZXRzaTpCMDNiLHY3LFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQppZXRzaTpFMDEsdjcsTm8sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KaWV0c2k6RTAyLHY3LE5vLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCmlldHNpOkEwMmEsZGM3MCxTw60sQ3VtcGxlLEVsIHZhbG9yIGRvY3VtZW50YWRvIHNhdGlzZmFjZSBlbCBjcml0ZXJpbyBldmFsdWFkby4saHR0cHM6Ly93d3cubWluZHJheS5jb20vY29udGVudC9kYW0veHBhY2UvZW5fdXMvcHJvZHVjdHMtc29sdXRpb25zL3Byb2R1Y3RzL3VsdHJhc291bmQvcHJpdmF0ZS1vZmZpY2UtdWx0cmFzb3VuZC1tYWNoaW5lcy9EQy03MC1YLUluc2lnaHQtQnJvY2h1cmUucGRmI3BhZ2U9Mw0KaWV0c2k6QTAyYixkYzcwLFPDrSxSZXF1aWVyZSByZXZpc2nDs24gdMOpY25pY2EsIlZlcmlmaWNhciBjb25maWd1cmFjacOzbiwgZXF1aXZhbGVuY2lhIGRlIG3DqXRyaWNhcyBvIGNyaXRlcmlvIGNvbXB1ZXN0by4iLGh0dHBzOi8vd3d3Lm1pbmRyYXkuY29tL2NvbnRlbnQvZGFtL3hwYWNlL2VuX3VzL3Byb2R1Y3RzLXNvbHV0aW9ucy9wcm9kdWN0cy91bHRyYXNvdW5kL3ByaXZhdGUtb2ZmaWNlLXVsdHJhc291bmQtbWFjaGluZXMvREMtNzAtWC1JbnNpZ2h0LUJyb2NodXJlLnBkZiNwYWdlPTMNCmlldHNpOkEwMyxkYzcwLFPDrSxDdW1wbGUsRWwgdmFsb3IgZG9jdW1lbnRhZG8gc2F0aXNmYWNlIGVsIGNyaXRlcmlvIGV2YWx1YWRvLixodHRwczovL3d3dy5taW5kcmF5LmNvbS9jb250ZW50L2RhbS94cGFjZS9lbl91cy9wcm9kdWN0cy1zb2x1dGlvbnMvcHJvZHVjdHMvdWx0cmFzb3VuZC9wcml2YXRlLW9mZmljZS11bHRyYXNvdW5kLW1hY2hpbmVzL0RDLTcwLVgtSW5zaWdodC1Ccm9jaHVyZS5wZGYjcGFnZT0zDQppZXRzaTpBMDgsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KaWV0c2k6QTEyLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCmlldHNpOkExNCxkYzcwLFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQppZXRzaTpBMTUsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KaWV0c2k6QjAxLGRjNzAsU8OtLEluZm9ybWFjacOzbiBpbnN1ZmljaWVudGUsRmFsdGEgZXZpZGVuY2lhIHZpbmN1bGFkYSBhIGVzdGUgcmVxdWlzaXRvLiwNCmlldHNpOkIwMixkYzcwLFPDrSxSZXF1aWVyZSByZXZpc2nDs24gdMOpY25pY2EsIlZlcmlmaWNhciBjb25maWd1cmFjacOzbiwgZXF1aXZhbGVuY2lhIGRlIG3DqXRyaWNhcyBvIGNyaXRlcmlvIGNvbXB1ZXN0by4iLGh0dHBzOi8vd3d3Lm1pbmRyYXkuY29tL2NvbnRlbnQvZGFtL3hwYWNlL2VuX3VzL3Byb2R1Y3RzLXNvbHV0aW9ucy9wcm9kdWN0cy91bHRyYXNvdW5kLW1hY2hpbmVzL2RjLTcwL3BkZi9NaW5kcmF5LURDLTcwLVhJbnNpZ2h0LVRyYW5zZHVjZXItU2hlZXQtQ1I0NjY0Ny5wZGYjcGFnZT0xDQppZXRzaTpCMDMsZGM3MCxTw60sSW5mb3JtYWNpw7NuIGluc3VmaWNpZW50ZSxGYWx0YSBldmlkZW5jaWEgdmluY3VsYWRhIGEgZXN0ZSByZXF1aXNpdG8uLA0KaWV0c2k6QjAzYixkYzcwLFPDrSxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQppZXRzaTpFMDEsZGM3MCxObyxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQppZXRzaTpFMDIsZGM3MCxObyxJbmZvcm1hY2nDs24gaW5zdWZpY2llbnRlLEZhbHRhIGV2aWRlbmNpYSB2aW5jdWxhZGEgYSBlc3RlIHJlcXVpc2l0by4sDQo=\", BinaryEncoding.Base64),",
+                "    CSV = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"RequirementID\", type text}, {\"EquipmentID\", type text}, {\"Obligatorio\", type text}, {\"Status\", type text}, {\"Motivo\", type text}, {\"Evidencia\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Evaluaciones",
+            "expression": "COUNTROWS(Assessment)",
+            "formatString": "0"
+          },
+          {
+            "name": "Cumple",
+            "expression": "CALCULATE([Evaluaciones], KEEPFILTERS(Assessment[Status] = \"Cumple\")) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "No cumple",
+            "expression": "CALCULATE([Evaluaciones], KEEPFILTERS(Assessment[Status] = \"No cumple\")) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Sin evidencia",
+            "expression": "CALCULATE([Evaluaciones], KEEPFILTERS(Assessment[Status] = \"Información insuficiente\")) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "Revisión técnica",
+            "expression": "CALCULATE([Evaluaciones], KEEPFILTERS(Assessment[Status] = \"Requiere revisión técnica\")) + 0",
+            "formatString": "0"
+          },
+          {
+            "name": "% evidencia favorable",
+            "expression": "DIVIDE([Cumple], [Evaluaciones])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "Buyer",
+        "columns": [
+          {
+            "name": "Institución",
+            "sourceColumn": "Institución",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Buyer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"SW5zdGl0dWNpw7NuDQpFc1NhbHVkIMK3IFJlZCBBc2lzdGVuY2lhbCBMYSBMaWJlcnRhZA0KSG9zcGl0YWwgTmFjaW9uYWwgRGFuaWVsIEFsY2lkZXMgQ2FycmnDs24NCkhvc3BpdGFsIFJlZ2lvbmFsIGRlIEljYQ0KVUUxMTggLyBQTUVTVVQNCg==\", BinaryEncoding.Base64),",
+                "    CSV = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"Institución\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Supplier",
+        "columns": [
+          {
+            "name": "Proveedor",
+            "sourceColumn": "Proveedor",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Supplier",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"UHJvdmVlZG9yDQpFbGVjdHJvbcOpZGljYSBQZXJ1YW5hIFMuQS4NCkdFIEhlYWx0aGNhcmUgZGVsIFBlcsO6IFMuQS5DLg0KU2lldmVydCBQZXLDuiBFLkkuUi5MLg0KU2luIHZlcmlmaWNhcg0K\", BinaryEncoding.Base64),",
+                "    CSV = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"Proveedor\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "Purchase",
+        "columns": [
+          {
+            "name": "ID",
+            "sourceColumn": "ID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fecha",
+            "sourceColumn": "Fecha",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Institución",
+            "sourceColumn": "Institución",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Proveedor",
+            "sourceColumn": "Proveedor",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Objeto",
+            "sourceColumn": "Objeto",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Categoría",
+            "sourceColumn": "Categoría",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Moneda",
+            "sourceColumn": "Moneda",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Base",
+            "sourceColumn": "Base",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Alcance",
+            "sourceColumn": "Alcance",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "URL",
+            "sourceColumn": "URL",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "dataCategory": "WebUrl"
+          },
+          {
+            "name": "Importe",
+            "sourceColumn": "Importe",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Purchase",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"SUQsRmVjaGEsSW5zdGl0dWNpw7NuLFByb3ZlZWRvcixPYmpldG8sQ2F0ZWdvcsOtYSxNb25lZGEsQmFzZSxBbGNhbmNlLFVSTCxJbXBvcnRlDQpwbWVzdXQtNSwyMDI2LTAzLTIzLFVFMTE4IC8gUE1FU1VULFNpZXZlcnQgUGVyw7ogRS5JLlIuTC4sRG9wcGxlciBjb2xvciA0RCDCtyBCSU8tMDM2LFVsdHJhc29uaWRvLFBFTixBZGp1ZGljYWNpw7NuIGRvY3VtZW50YWRhLExvdGUgY29uIGFjY2Vzb3Jpb3MgeSBzZXJ2aWNpb3MsaHR0cHM6Ly93d3cudWUxMTguZ29iLnBlL19maWxlcy91Z2QvOTQxNzA1X2M1OTE0MzkyZTU1MTRjNzhiMmZkYmRiZDZmMGI0OTJlLnBkZiNwYWdlPTEsNTYwMDAwDQplc3NhbHVkLTIwMTksMjAxOS0wMy0yOSxFc1NhbHVkIMK3IFJlZCBBc2lzdGVuY2lhbCBMYSBMaWJlcnRhZCxTaW4gdmVyaWZpY2FyLEVjw7NncmFmbyBkZSB1c28gZ2VuZXJhbCDCtyDDjXRlbSAxLFVsdHJhc29uaWRvLFBFTixWYWxvciByZWZlcmVuY2lhbCBkb2N1bWVudGFkbyzDjXRlbSBkZSB1c28gZ2VuZXJhbCxodHRwczovL2Nkbi53d3cuZ29iLnBlL3VwbG9hZHMvZG9jdW1lbnQvZmlsZS8zNjA2NTIvUmVzb2x1Y2klQzMlQjNuX05fXzIwNjktMjAxOS1UQ0UtUzIyMDE5MDkxMi0xOTIwOC1teDF5bjYucGRmI3BhZ2U9Miw0MTc5MDANCmljYS1hdWRpdCwyMDIyLEhvc3BpdGFsIFJlZ2lvbmFsIGRlIEljYSxTaW4gdmVyaWZpY2FyLERvcHBsZXIgNEQgwrcgY29tcHJhIHJldmlzYWRhIHBvciBDb250cmFsb3LDrWEsVWx0cmFzb25pZG8sUEVOLENvbXByYSByZXBvcnRhZGEgcG9yIGF1ZGl0b3LDrWEsQWxjYW5jZSBjb250cmFjdHVhbCBzaW4gY29uY2lsaWFyLGh0dHBzOi8vd3d3LmdvYi5wZS9pbnN0aXR1Y2lvbi9jb250cmFsb3JpYS9ub3RpY2lhcy82NTUwNjAtY29udHJhbG9yaWEtYWR2aWVydGUtbWFzLWRlLXMtMjMwLW1pbC1lbi1zb2JyZXZhbG9yYWNpb24tcG9yLWFkcXVpc2ljaW9uLWRlLWVjb2dyYWZvLDM1NDAwMA0KaG5kYWMtY3QsMjAyMC0wMy0wNixIb3NwaXRhbCBOYWNpb25hbCBEYW5pZWwgQWxjaWRlcyBDYXJyacOzbixHRSBIZWFsdGhjYXJlIGRlbCBQZXLDuiBTLkEuQy4sVG9tw7NncmFmbyBtdWx0aWNvcnRlIMK3IGNvbnRyYXRvIDAwMi0yMDIwLUhOREFDLFRvbW9ncmFmw61hLFBFTixDb250cmF0byBkb2N1bWVudGFkbyBwb3IgYXVkaXRvcsOtYSxDb250cmF0byBkZSB0b23Ds2dyYWZvIG11bHRpY29ydGUsaHR0cHM6Ly9hcHBzOC5jb250cmFsb3JpYS5nb2IucGUvU1BJQy9zcnZEb3dubG9hZC9WaWV3UERGP0NSRVNfQ09ESUdPPTIwMjVDU0k1MzU1MDAwNDQmVElQT0FSQ0hJVk89QURKVU5UTyNwYWdlPTYsNjk4MDUyMy42NA0KaG5kYWMteHIsMjAxNy0xMi0yMCxIb3NwaXRhbCBOYWNpb25hbCBEYW5pZWwgQWxjaWRlcyBDYXJyacOzbixFbGVjdHJvbcOpZGljYSBQZXJ1YW5hIFMuQS4sUmF5b3MgWCBlc3RhY2lvbmFyaW8gY29uIGZsdW9yb3Njb3DDrWEgwrcgY29udHJhdG8gMDgyLTIwMTctSE5EQUMsUmF5b3MgWCxQRU4sQ29udHJhdG8gZG9jdW1lbnRhZG8gcG9yIGF1ZGl0b3LDrWEsQ29udHJhdG8gZGUgcmF5b3MgWCB5IGZsdW9yb3Njb3DDrWEsaHR0cHM6Ly9hcHBzOC5jb250cmFsb3JpYS5nb2IucGUvU1BJQy9zcnZEb3dubG9hZC9WaWV3UERGP0NSRVNfQ09ESUdPPTIwMjVDU0k1MzU1MDAwNDQmVElQT0FSQ0hJVk89QURKVU5UTyNwYWdlPTYsMTUwMDAwMA0K\", BinaryEncoding.Base64),",
+                "    CSV = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"ID\", type text}, {\"Fecha\", type text}, {\"Institución\", type text}, {\"Proveedor\", type text}, {\"Objeto\", type text}, {\"Categoría\", type text}, {\"Moneda\", type text}, {\"Base\", type text}, {\"Alcance\", type text}, {\"URL\", type text}, {\"Importe\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Observaciones",
+            "expression": "COUNTROWS(Purchase)",
+            "formatString": "0"
+          },
+          {
+            "name": "Importe individual",
+            "expression": "IF(HASONEVALUE(Purchase[ID]), MAX(Purchase[Importe]))",
+            "formatString": "#,##0.00"
+          }
+        ]
+      },
+      {
+        "name": "Economics",
+        "columns": [
+          {
+            "name": "EquipmentID",
+            "sourceColumn": "EquipmentID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Elegibilidad",
+            "sourceColumn": "Elegibilidad",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Base",
+            "sourceColumn": "Base",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TCO_PEN",
+            "sourceColumn": "TCO_PEN",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Economics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"RXF1aXBtZW50SUQsRWxlZ2liaWxpZGFkLEJhc2UsVENPX1BFTg0KdjcsUGVuZGllbnRlLFNpbiBjb3N0b3MgdmVyaWZpY2FibGVzLA0KZGM3MCxQZW5kaWVudGUsU2luIGNvc3RvcyB2ZXJpZmljYWJsZXMsDQo=\", BinaryEncoding.Base64),",
+                "    CSV = Csv.Document(Bytes, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"EquipmentID\", type text}, {\"Elegibilidad\", type text}, {\"Base\", type text}, {\"TCO_PEN\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "TCO verificado PEN",
+            "expression": "IF(HASONEVALUE(Equipment[ID]), MAX(Economics[TCO_PEN]))",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Alternativas elegibles",
+            "expression": "CALCULATE(COUNTROWS(Economics), Economics[Elegibilidad] = \"Elegible\") + 0",
+            "formatString": "0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Requirement_Study",
+        "fromTable": "Requirement",
+        "fromColumn": "StudyID",
+        "toTable": "Study",
+        "toColumn": "ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Assessment_Requirement",
+        "fromTable": "Assessment",
+        "fromColumn": "RequirementID",
+        "toTable": "Requirement",
+        "toColumn": "ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Assessment_Equipment",
+        "fromTable": "Assessment",
+        "fromColumn": "EquipmentID",
+        "toTable": "Equipment",
+        "toColumn": "ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Purchase_Buyer",
+        "fromTable": "Purchase",
+        "fromColumn": "Institución",
+        "toTable": "Buyer",
+        "toColumn": "Institución",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Purchase_Supplier",
+        "fromTable": "Purchase",
+        "fromColumn": "Proveedor",
+        "toTable": "Supplier",
+        "toColumn": "Proveedor",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Economics_Equipment",
+        "fromTable": "Economics",
+        "fromColumn": "EquipmentID",
+        "toTable": "Equipment",
+        "toColumn": "ID",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Study\", \"Equipment\", \"Requirement\", \"Assessment\", \"Buyer\", \"Supplier\", \"Purchase\", \"Economics\"]"
+      }
+    ]
+  }
+}

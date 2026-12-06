@@ -1,0 +1,49 @@
+name: Validate and deploy Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install pytest ruff
+      - run: ruff check --select E9,F medtech tests
+      - run: python -m pytest -q
+      - run: python -m medtech.build
+      - run: python -m medtech.powerbi
+      - run: git diff --exit-code -- docs/data powerbi
+      - run: node --check docs/app.js
+      - name: Check deliverables
+        run: |
+          for document in evaluacion.xlsx propuesta.docx propuesta.pdf resumen.pptx; do
+            test -s "docs/deliverables/$document"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: docs
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

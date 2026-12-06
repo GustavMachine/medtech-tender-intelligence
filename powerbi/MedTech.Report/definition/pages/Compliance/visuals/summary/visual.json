@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "summary",
+  "position": {
+    "x": 22,
+    "y": 20,
+    "z": 20,
+    "height": 220,
+    "width": 1234,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Caso"
+                }
+              },
+              "queryRef": "Study.Caso",
+              "nativeQueryRef": "Caso"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Equipment"
+                    }
+                  },
+                  "Property": "Equipo"
+                }
+              },
+              "queryRef": "Equipment.Equipo",
+              "nativeQueryRef": "Equipo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assessment"
+                    }
+                  },
+                  "Property": "Evaluaciones"
+                }
+              },
+              "queryRef": "Assessment.Evaluaciones",
+              "nativeQueryRef": "Evaluaciones"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assessment"
+                    }
+                  },
+                  "Property": "Cumple"
+                }
+              },
+              "queryRef": "Assessment.Cumple",
+              "nativeQueryRef": "Cumple"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assessment"
+                    }
+                  },
+                  "Property": "No cumple"
+                }
+              },
+              "queryRef": "Assessment.No cumple",
+              "nativeQueryRef": "No cumple"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assessment"
+                    }
+                  },
+                  "Property": "Sin evidencia"
+                }
+              },
+              "queryRef": "Assessment.Sin evidencia",
+              "nativeQueryRef": "Sin evidencia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assessment"
+                    }
+                  },
+                  "Property": "Revisión técnica"
+                }
+              },
+              "queryRef": "Assessment.Revisión técnica",
+              "nativeQueryRef": "Revisión técnica"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cobertura por caso y equipo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
