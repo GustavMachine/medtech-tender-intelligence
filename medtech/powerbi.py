@@ -158,8 +158,8 @@ def build(directory=ROOT / "powerbi"):
     write(definition/"version.json", {"$schema":SCHEMA+"definition/versionMetadata/1.0.0/schema.json","version":"2.0.0"})
     write(definition/"report.json", {
         "$schema":SCHEMA+"definition/report/2.0.0/schema.json",
-        "themeCollection":{"baseTheme":{"name":"CY24SU06","reportVersionAtImport":{"visual":"1.8.42",
-            "report":"2.0.42","page":"1.3.42"},"type":"SharedResources"}},
+        "themeCollection":{"baseTheme":{"name":"CY24SU06","reportVersionAtImport":"5.55",
+            "type":"SharedResources"}},
         "resourcePackages":[{"name":"SharedResources","type":"SharedResources",
             "items":[{"name":"CY24SU06","path":"BaseThemes/CY24SU06.json","type":"BaseTheme"}]}],
     })
